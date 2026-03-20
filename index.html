@@ -34,7 +34,7 @@
 				document.getElementById('attached-file-name').innerHTML='Text: '+method;
 			}
 		};
-		const attachFileCallback=function(attachedFiles, method){
+		const myAttachFileCallback=function(attachedFiles, method){
 			const firstFile=attachedFiles[0];
 			document.getElementById('attached-file-name').innerHTML='File: '+firstFile.name;
 			document.getElementById('attached-file-size').innerHTML='Size: '+firstFile.size+' bytes';
@@ -48,13 +48,13 @@
 				document.getElementById('attached-image').src='';
 			}
 		};
-		const myFilePicker=filePicker.files(attachFileCallback);
+		const myFilePicker=filePicker.files(myAttachFileCallback);
 
 		window.addEventListener('load', function(evt){
 			onPaste.text(attachTextCallback);
-			onPaste.files(attachFileCallback);
+			onPaste.files(myAttachFileCallback);
 			onDrop.text(attachTextCallback);
-			onDrop.files(attachFileCallback);
+			onDrop.files(myAttachFileCallback);
 		});
 	--></script>
 
@@ -105,26 +105,6 @@
 			<span>Demo</span>
 		</h3>
 
-		<pre><code class="language-js">const attachFileCallback=function(attachedFiles, method){
-	const firstFile=attachedFiles[0];
-	document.getElementById('attached-file-name').innerHTML='File: '+firstFile.name;
-	document.getElementById('attached-file-size').innerHTML='Size: '+firstFile.size+' bytes';
-	document.getElementById('attached-file-method').innerHTML='Method: '+method;
-
-	if(firstFile.isImage()){
-		firstFile.readAsImage(function(image){
-			document.getElementById('attached-image').src=image.src;
-		});
-	}else{
-		document.getElementById('attached-image').src='';
-	}
-};
-
-onPaste.files(attachFileCallback); //enable paste events
-onDrop.files(attachFileCallback); //enable drag-and-drop events
-const myFilePicker=filePicker.files(attachFileCallback);
-myFilePicker.pick(); //open file picker</code></pre>
-
 		<div id="drag-drop-area">
 			Drop a file here
 		</div>
@@ -137,10 +117,6 @@ myFilePicker.pick(); //open file picker</code></pre>
 			<div><img id="attached-image" style="max-width:400px; max-height: 400px"/></div>
 			<button type="button" onclick="myFilePicker.pick()">Pick file</button> or paste or drag and drop a file or text into this page
 		</div>
-
-		
-
-
 	</div>
 </section>
 
@@ -154,14 +130,35 @@ myFilePicker.pick(); //open file picker</code></pre>
 
 		</li>
 		<li>
-			enable on paste events
-			<pre><code class="language-js">onPaste.files(function(attachedFiles, method){ /* ... */ })</code></pre>
-			enable on drop events
-			<pre><code class="language-js">onDrop.files(function(attachedFiles, method){ /* ... */ })</code></pre>
-			create a file picker
-			<pre><code class="language-js">const myFilePicker=filePicker.file(function(attachedFiles, method){ /* ... */ });
-myFilePicker.pick();</code></pre>
-			all three methods can share the same callback function
+			define a callback function that will handle the attached (pasted, dropped or picked) files:
+			<pre><code class="language-js">const myAttachFileCallback=function(attachedFiles, method){
+	/* example */
+	const firstFile=attachedFiles[0];
+	document.getElementById('attached-file-name').innerHTML='File: '+firstFile.name;
+	document.getElementById('attached-file-size').innerHTML='Size: '+firstFile.size+' bytes';
+	document.getElementById('attached-file-method').innerHTML='Method: '+method;
+
+	if(firstFile.isImage()){
+		firstFile.readAsImage(function(image){
+			document.getElementById('attached-image').src=image.src;
+		});
+	}else{
+		document.getElementById('attached-image').src='';
+	}
+};</code></pre>
+		</li>
+		<li>
+			enable on paste events: <pre><code class="language-js">onPaste.files(myAttachFileCallback); //enable paste events</code></pre>
+		</li>
+		<li>
+			enable on drag-and-drop events: <pre><code class="language-js">onDrop.files(myAttachFileCallback); //enable drag-and-drop events</code></pre>
+		</li>
+		<li>
+			create a file picker on paste events:
+			<pre><code class="language-js">const myFilePicker=filePicker.files(myAttachFileCallback);</code></pre>
+			open your file picker when needed:
+			<pre><code class="language-js">myFilePicker.pick();</code></pre>
+		</li>
 		</li>
 	</ul>
 
