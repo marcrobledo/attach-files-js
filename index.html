@@ -29,10 +29,11 @@
 			document.getElementById('attached-file-method').innerHTML='Method: '+method;
 			try{
 				const parsedJson=JSON.parse(attachedText);
-				document.getElementById('attached-file-name').innerHTML='Text (JSON): '+method;
+				document.getElementById('attached-file-name').innerHTML='Text (JSON): '+attachedText;
 			}catch(ex){
-				document.getElementById('attached-file-name').innerHTML='Text: '+method;
+				document.getElementById('attached-file-name').innerHTML='Text: '+attachedText;
 			}
+			document.getElementById('attached-image').src='';
 		};
 		const myAttachFileCallback=function(attachedFiles, method){
 			const firstFile=attachedFiles[0];
