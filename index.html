@@ -33,6 +33,7 @@
 			}catch(ex){
 				document.getElementById('attached-file-name').innerHTML='Text: '+attachedText;
 			}
+			document.getElementById('attached-file-size').innerHTML=attachedText.length+' characters';
 			document.getElementById('attached-image').src='';
 		};
 		const myAttachFileCallback=function(attachedFiles, method){
